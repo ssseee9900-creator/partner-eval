@@ -167,7 +167,7 @@ const PE = window.PE = { evaluators: [], tabs: {}, me: null, be: window.PE_BACKE
   };
   /* 처음 한 번: 관리자가 초기 데이터 올리기 */
   function setup() {
-    gate(`<h1>초기 데이터 올리기</h1><p>처음 한 번만 해요. 받아 두신 <b>초기데이터.json</b>(평가표 양식, '27 평가대상, '26 평가결과)을 골라 주세요.</p><form id="gf"><label>파일<input type="file" name="f" accept=".json" required></label><p class="gmsg" role="alert"></p><button class="pri">올리기</button></form>`);
+    gate(`<h1>초기 데이터 올리기</h1><p>처음 한 번만 해요. 받아 두신 <b>초기데이터.json</b>(평가표 양식, '27 평가대상, '26 평가결과)을 골라 주세요.</p><p>업체가 낸 엑셀·PDF·한글 같은 자료는 여기에 넣지 않아요. 이 단계를 마친 뒤 <b>AI 자동평가</b> 화면에 넣어 주세요.</p><form id="gf"><label>파일<input type="file" name="f" accept=".json" required></label><p class="gmsg" role="alert"></p><button class="pri">올리기</button></form>`);
     q('#gf').onsubmit = e => { e.preventDefault(); busy(e.target, async d => { await PE.importInit(await d.get('f').text(), t => { const m = q('.gmsg'); if (m) m.textContent = t; }); location.reload(); }); };
   }
   PE.importInit = async (text, step) => {

@@ -28,5 +28,5 @@ if '--demo' in sys.argv:
     t = lambda p: (D / p).read_text(encoding='utf8'); js = lambda o: json.dumps(o, ensure_ascii=False).replace('</', '<\\/').replace('<!--', '<\\!--')
     inl = lambda s: '<script>' + s.replace('</script', '<\\/script') + '</script>'
     init = json.loads((R / 'private/초기데이터.json').read_text(encoding='utf8'))
-    parts = [inl(t('vendor/jszip.js')), f'<script>window.PE_INLINE={js({"app.js": t("app.js"), "vendor/pdf-lib.min.js": t("vendor/pdf-lib.min.js")})};window.PE_INIT={js(init)};</script>', inl((R / 'tools/demo-backend.js').read_text(encoding='utf8')), inl(t('shell.js')), inl(t('features.js'))]
+    parts = [inl(t('vendor/jszip.js')), f'<script>window.PE_INLINE={js({"app.js": t("app.js"), "vendor/pdf-lib.min.js": t("vendor/pdf-lib.min.js"), "legacy.js": t("legacy.js")})};window.PE_INIT={js(init)};</script>', inl((R / 'tools/demo-backend.js').read_text(encoding='utf8')), inl(t('shell.js')), inl(t('features.js'))]
     (R / 'private/체험판.html').write_text(page("default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src blob: data:", '<style>' + t('app.css') + t('cloud.css') + '</style>', '\n'.join(parts)), encoding='utf8')
