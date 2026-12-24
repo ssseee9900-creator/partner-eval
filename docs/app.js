@@ -991,7 +991,7 @@ function score27(ev) {
       let cnt = 0, ans = 0;
       for (let i = 0; i < n; i++) { const v = res[i]; if (v === '확인' || v === '미흡') { ans++; if (v === '확인') cnt++; } }
       const sc = ans === 0 ? 0 : cnt === 0 ? s.floor : s.H[n - cnt];
-      const lv = ans === 0 ? '' : s.K[Math.min(s.H.filter(h => h > sc + 1e-9).length + 1, 5) - 1];
+      const lv = ans === 0 ? '' : sc === 0 ? s.K[4] : s.K[Math.min(s.H.filter(h => h > sc + 1e-9).length + 1, 5) - 1];
       subs[s.code] = { cnt, ans, n, sc, lv, ng: ans - cnt, done: ans === n }; gs += sc; answered += ans; gans += ans;
     }
     gs = Math.round(gs * 100) / 100;
